@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boredom Arcade</title>
-<meta name="claude:search" content="A colourful arcade of twelve quick original browser games for killing time: pop bubbles, hop between planets, stack blocks, repeat lantern patterns, mental math, reaction tests, rare-answer and common-answer word games, a colour-word reflex test, a memory pairs game, a sliding tile puzzle and a whack-a-critter game. Each game keeps a best score on this device. Looks like a toy box of chunky cartoon game cards.">
+<meta name="claude:search" content="A colourful arcade of thirteen quick original browser games, including a hold-it-to-your-forehead word guessing party game, for killing time: pop bubbles, hop between planets, stack blocks, repeat lantern patterns, mental math, reaction tests, rare-answer and common-answer word games, a colour-word reflex test, a memory pairs game, a sliding tile puzzle and a whack-a-critter game. Each game keeps a best score on this device. Looks like a toy box of chunky cartoon game cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -105,6 +105,24 @@ body.playing #game{display:block}
 .meter i{display:block;height:100%}
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
 .chips span{background:#efe8ff;border-radius:999px;padding:2px 10px;font-weight:700}
+.card.wide{grid-column:1/-1}
+@media(min-width:561px){.card.wide{flex-direction:row}.card.wide svg{width:44%;border-bottom:0;border-right:3px solid var(--edge)}.card.wide .t{align-content:center;padding:18px 22px}}
+.hu{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;color:#fffaf0;cursor:pointer;transition:background .15s;overflow:auto}
+.hu-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:800;opacity:.85}
+.hu-top b{font:400 34px "Lilita One",sans-serif}
+.hu-word{display:grid;place-items:center;text-align:center;padding:0 16px;font:400 clamp(40px,10vw,96px)/1.05 "Lilita One",sans-serif;text-wrap:balance;overflow-wrap:anywhere}
+.hu-hint{text-align:center;padding:12px;font-weight:700;opacity:.8}
+.hu-cd{display:grid;place-items:center;font:400 clamp(80px,22vw,160px) "Lilita One",sans-serif}
+.hu-pick{grid-row:1/-1;display:grid;align-content:center;gap:14px;padding:20px;cursor:default;max-width:640px;margin:0 auto;width:100%}
+.hu-pick h3{font-size:clamp(32px,6vw,48px)}
+.hu-pick p{margin:0;font-weight:700}
+.decks{display:flex;flex-wrap:wrap;gap:10px}
+.hu .btn{color:#1b1b3a;background:#fffaf0;border-color:#0d0c22;box-shadow:0 4px 0 #0d0c22}
+.hu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hu-list div{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.hu-list b{width:100%}
+.hu-list span{background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;font-weight:700}
+.hu-list span.ok{background:#fffaf0;color:#1b1b3a}
 @media(prefers-reduced-motion:reduce){.card,.lan,.card:hover{transition:none;transform:none}}
 </style>
 </head>
@@ -112,7 +130,7 @@ body.playing #game{display:block}
 <main class="band"><div class="wrap">
 <section id="hub">
   <div class="top">
-    <div><h1>Boredom Arcade</h1><p>Twelve quick original games. Pick one, play a round, chase your best score. Scores stay on this device.</p></div>
+    <div><h1>Boredom Arcade</h1><p>Thirteen quick original games, including a party game for a group. Pick one, play a round, chase your best score. Scores stay on this device.</p></div>
     <button class="btn" id="mute" type="button" aria-pressed="false">Sound on</button>
   </div>
   <div class="grid" id="cards"></div>
@@ -308,12 +326,36 @@ start(st,api){const w=document.createElement('div');w.className='pairs';w.style.
  return loop(dt=>{if(done)return;el+=dt;t-=dt;spawn-=dt;msg.textContent=Math.max(0,Math.ceil(t))+'s left';
   if(spawn<=0){spawn=Math.max(.32,.75-el*.014);const free=up.map((u,i)=>u?-1:i).filter(i=>i>=0);if(free.length){const i=free[Math.floor(Math.random()*free.length)],r=Math.random();set(i,r<.12?'gold':r<.32?'spike':'norm');ttl[i]=Math.max(.6,1.15-el*.016)}}
   for(let i=0;i<9;i++)if(up[i]){ttl[i]-=dt;if(ttl[i]<=0)set(i,null)}
-  if(t<=0){done=true;H.forEach((h,i)=>set(i,null));api.over(score)}})}}
+  if(t<=0){done=true;H.forEach((h,i)=>set(i,null));api.over(score)}})}},
+{id:'holdup',name:'Hold It Up',color:'#ff2e7e',wide:true,blurb:'A party game for a group. One person holds the phone up facing their friends, the friends give clues, and the holder guesses the word before the minute runs out.',tip:'Holder: tap the right half (or press the right arrow) when you get it, and the left half (or the left arrow) to pass. Friends: give clues, act it out, but never say the word.',
+art:`<rect width="200" height="112" fill="#ff2e7e"/><circle cx="64" cy="78" r="26" fill="#ffd9b0" stroke="#0d0c22" stroke-width="3"/><circle cx="56" cy="82" r="3" fill="#0d0c22"/><circle cx="72" cy="82" r="3" fill="#0d0c22"/><path d="M57 94 q7 5 14 0" stroke="#0d0c22" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="34" y="16" width="60" height="38" rx="7" fill="#1b1b3a" stroke="#0d0c22" stroke-width="3"/><rect x="39" y="21" width="50" height="28" rx="3" fill="#ffd23f"/><text x="64" y="40" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="12" fill="#1b1b3a">PENGUIN</text><circle cx="140" cy="60" r="14" fill="#8ac926" stroke="#0d0c22" stroke-width="3"/><circle cx="172" cy="68" r="12" fill="#3aa0ff" stroke="#0d0c22" stroke-width="3"/><rect x="118" y="20" width="46" height="22" rx="10" fill="#fffaf0" stroke="#0d0c22" stroke-width="2.5"/><text x="141" y="35" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="11" fill="#1b1b3a">waddles!</text>`,
+start(st,api){const D={
+'Animals':'penguin,giraffe,octopus,kangaroo,flamingo,sloth,peacock,crocodile,bat,jellyfish,hedgehog,owl,camel,parrot,chameleon,beaver,seal,ostrich,squirrel,gorilla,snail,woodpecker,polar bear,starfish,mosquito,lobster,llama,hamster,panda,goat',
+'Act it out':'brushing teeth,riding a bike,swimming,taking a selfie,juggling,surfing,climbing a ladder,walking a dog,playing guitar,typing,sneezing,fishing,skipping rope,changing a tyre,ice skating,boxing,baking a cake,painting a wall,yawning,driving,rowing a boat,dancing,lifting weights,blowing bubbles,hula hoop,flying a kite,playing chess,eating spaghetti,sleepwalking,opening a stuck jar',
+'Food':'pizza,samosa,ice cream,popcorn,sushi,biryani,pancake,burger,noodles,dosa,taco,chocolate,cupcake,watermelon,omelette,sandwich,mango,pani puri,doughnut,french fries,cheese,spaghetti,momos,salad,honey,lemonade,toast,jalebi,cereal,hot dog',
+'Around the house':'toothbrush,umbrella,pillow,remote control,mirror,ladder,doorbell,vacuum cleaner,alarm clock,curtains,candle,keys,sofa,bathtub,light bulb,scissors,laptop,ceiling fan,washing machine,broom,calendar,teapot,blanket,charger,bookshelf,doormat,hanger,plant pot,fridge magnet,slippers',
+'Jobs':'astronaut,chef,firefighter,dentist,pilot,magician,detective,farmer,lifeguard,barber,plumber,librarian,photographer,zookeeper,referee,DJ,tailor,nurse,teacher,pirate,clown,mail carrier,scientist,cashier,gardener,judge,news reader,carpenter,waiter,mechanic',
+'Places':'beach,airport,library,hospital,zoo,desert,castle,volcano,cinema,jungle,igloo,space station,bakery,haunted house,circus,waterfall,museum,supermarket,school,swimming pool,lighthouse,farm,mountain,train station,amusement park,cave,island,gym,restaurant,post office',
+'Sports and games':'cricket,football,chess,badminton,bowling,hide and seek,tug of war,skateboarding,archery,karate,golf,table tennis,carrom,kabaddi,surfing,marathon,snakes and ladders,tennis,volleyball,ice hockey,hopscotch,wrestling,diving,cycling,boxing,skiing,darts,rugby,yoga,musical chairs',
+'Everyday words':'rainbow,birthday,homework,traffic jam,sunburn,shadow,thunder,hiccups,nightmare,secret,password,selfie,snowman,weekend,breakfast,holiday,queue,gossip,wifi,battery,echo,goosebumps,snore,deadline,tickle,puddle,blindfold,jackpot,sandcastle,lullaby'};
+ const w=document.createElement('div');w.className='hu';st.appendChild(w);let words=[],idx=0,t=60,phase='pick',got=[],passed=[],cd=3,flash=0,deck='';
+ const pickScreen=()=>{phase='pick';w.style.background='#ff2e7e';w.innerHTML=`<div class="hu-pick"><h3>Pick a deck</h3><p>Then hold the screen up so your friends can see it, but you can't.</p><div class="decks">${Object.keys(D).map(k=>`<button class="btn" type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}<button class="btn" type="button" data-k="*">Mixed bag</button></div></div>`};
+ const begin=k=>{deck=k;const pool=k==='*'?Object.values(D).flatMap(s=>s.split(',')):D[k].split(',');words=pool.sort(()=>Math.random()-.5);idx=0;got=[];passed=[];t=60;cd=3.99;phase='count';api.score(0)};
+ const card=()=>{w.innerHTML=`<div class="hu-top"><span>Pass</span><b id="hu-t">60</b><span>Got it</span></div><div class="hu-word"></div><div class="hu-hint">Tap left to pass, right when you get it</div>`;w.querySelector('.hu-word').textContent=words[idx%words.length]};
+ const mark=ok=>{if(phase!=='play')return;const word=words[idx%words.length];(ok?got:passed).push(word);api.score(got.length);beep(ok?880:220,.15,ok?'triangle':'square',.06);flash=.35;w.style.background=ok?'#2fbf4a':'#ff8a00';idx++;w.querySelector('.hu-word').textContent=words[idx%words.length]};
+ api.on(w,'click',e=>{const b=e.target.closest('button[data-k]');if(phase==='pick'&&b){begin(b.dataset.k);return}if(phase==='play'){const r=w.getBoundingClientRect();mark(e.clientX-r.left>r.width/2)}});
+ api.key(null,e=>{if(phase!=='play')return;if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();mark(true)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();mark(false)}});
+ pickScreen();
+ return loop(dt=>{if(phase==='count'){const before=Math.ceil(cd);cd-=dt;const now=Math.ceil(cd);if(now!==before||!w.querySelector('.hu-cd')){w.style.background='#1b1b3a';w.innerHTML=`<div class="hu-cd">${now>0?now:'Go!'}</div><div class="hu-hint">Hold it up to your forehead</div>`;beep(now>0?440:880,.1)}if(cd<=-.5){phase='play';w.style.background='#3b2b7a';card()}}
+  else if(phase==='play'){t-=dt;if(flash>0){flash-=dt;if(flash<=0)w.style.background='#3b2b7a'}const el=w.querySelector('#hu-t');if(el)el.textContent=Math.max(0,Math.ceil(t));if(t<=0){phase='done';beep(300,.4,'sawtooth',.05);w.style.background='#ff2e7e';
+   w.innerHTML=`<div class="hu-pick"><h3>${got.length} guessed</h3><div class="hu-list"><div><b>Got it</b>${got.map(x=>`<span class="ok">${esc(x)}</span>`).join('')||'<span>None this time</span>'}</div><div><b>Passed</b>${passed.map(x=>`<span>${esc(x)}</span>`).join('')||'<span>None</span>'}</div></div><div class="decks"><button class="btn" type="button" id="hu-again">Pass it on, same deck</button><button class="btn" type="button" id="hu-new">New deck</button></div></div>`;
+   const s=got.length;if(store.best.holdup==null||s>store.best.holdup){store.best.holdup=s;save();$('#gbest').textContent=s}
+   w.querySelector('#hu-again').addEventListener('click',e=>{e.stopPropagation();begin(deck)});w.querySelector('#hu-new').addEventListener('click',e=>{e.stopPropagation();pickScreen()})}}})}}
 ];
 
 /* ---------- Hub ---------- */
 const fmt=(g,v)=>v==null?'-':v+(g.unit||'');
-const renderHub=()=>{$('#cards').innerHTML=games.map(g=>`<a class="card" href="#${g.id}"><svg viewBox="0 0 200 112" aria-hidden="true">${g.art}</svg><div class="t"><h3>${g.name}</h3><p>${g.blurb}</p><span class="best">Best: ${fmt(g,store.best[g.id])}</span></div></a>`).join('')};
+const renderHub=()=>{$('#cards').innerHTML=games.map(g=>`<a class="card${g.wide?' wide':''}" href="#${g.id}"><svg viewBox="0 0 200 112" aria-hidden="true">${g.art}</svg><div class="t"><h3>${g.name}</h3><p>${g.blurb}</p><span class="best">Best: ${fmt(g,store.best[g.id])}</span></div></a>`).join('')};
 
 /* ---------- Game shell ---------- */
 const stage=$('#stage');let cleanup=null,ctl=[],keyFns=[],cur=null;

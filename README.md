@@ -1,6 +1,6 @@
 # Boredom Arcade
 
-Twelve quick original browser games for when you're bored:
+Thirteen quick original browser games for when you're bored:
 
 - **Bubble Pop**: pop rising bubbles for 30 seconds. Gold ones add time.
 - **Orbit Hop**: launch from planet to planet at the right moment.
@@ -14,6 +14,7 @@ Twelve quick original browser games for when you're bored:
 - **Pair Up**: find all eight matching pairs in as few moves as you can.
 - **Slide Nine**: slide numbered tiles back into order.
 - **Pop-up Critters**: bop green and gold critters, leave the red ones alone.
+- **Hold It Up**: a party game. One person holds the phone up, friends give clues, and they guess as many words as they can in 60 seconds.
 
 The word games use built-in answer lists ranked by a rough guess at how common each answer is, not real survey data.
 
