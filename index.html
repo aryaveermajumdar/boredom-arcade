@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boredom Arcade</title>
-<meta name="claude:search" content="A colourful arcade of six quick original browser games for killing time: pop rising bubbles, hop between spinning planets, stack sliding blocks, repeat a pattern of glowing lanterns, race through mental math, and test your reaction time. Each game keeps a best score on this device. Looks like a toy box of chunky cartoon game cards.">
+<meta name="claude:search" content="A colourful arcade of twelve quick original browser games for killing time: pop bubbles, hop between planets, stack blocks, repeat lantern patterns, mental math, reaction tests, rare-answer and common-answer word games, a colour-word reflex test, a memory pairs game, a sliding tile puzzle and a whack-a-critter game. Each game keeps a best score on this device. Looks like a toy box of chunky cartoon game cards.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ body.playing #game{display:block}
 .ov .big{font-family:"Lilita One",sans-serif;font-size:56px;line-height:1}
 .ov .btn{color:#1b1b3a;background:#ffd23f;border-color:#1b1b3a;box-shadow:0 4px 0 #1b1b3a;justify-content:center}
 .lans{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#3b2b7a,#140f33)}
-.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,22px);width:min(86%,420px)}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,3vw,22px);width:min(86%,420px,calc(var(--sq) - 20px))}
 .lan{aspect-ratio:1;border-radius:26px;border:3px solid #0d0c22;cursor:pointer;opacity:.38;transition:opacity .12s,transform .12s;box-shadow:0 5px 0 #0d0c22}
 .lan.on{opacity:1;transform:scale(1.06);box-shadow:0 0 34px currentColor,0 5px 0 #0d0c22}
 .lmsg{position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff6d6;font-weight:800}
@@ -72,6 +72,39 @@ body.playing #game{display:block}
 .pad h3{font-size:clamp(34px,7vw,60px)}
 .pad p{margin:8px 0 0;font-weight:800;font-size:18px}
 .toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 44px "Lilita One",sans-serif;color:#fff;pointer-events:none;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.stage{--sq:calc(clamp(380px,68svh,620px) - 70px)}
+.pairs{position:absolute;inset:0;display:grid;place-items:center;background:#ff9f1c}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(92%,440px,var(--sq))}
+.pc{aspect-ratio:1;border-radius:14px;border:3px solid #0d0c22;background:#3b2b7a;box-shadow:0 4px 0 #0d0c22;cursor:pointer;display:grid;place-items:center;padding:14%}
+.pc svg{width:100%;height:100%;display:none}
+.pc.up,.pc.got{background:#fffaf0}
+.pc.up svg,.pc.got svg{display:block}
+.pc.got{opacity:.55;cursor:default}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(88%,400px,var(--sq))}
+.tile{aspect-ratio:1;font:400 clamp(30px,7vw,52px) "Lilita One",sans-serif;border:3px solid #0d0c22;border-radius:16px;background:#ffd23f;color:#1b1b3a;box-shadow:0 4px 0 #0d0c22;cursor:pointer}
+.tile.blank{visibility:hidden}
+.holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(88%,420px,var(--sq))}
+.hole{aspect-ratio:1;border-radius:50%;border:3px solid #0d0c22;background:radial-gradient(circle at 50% 70%,#2a180e 55%,#4a2e1a 57%);cursor:pointer;position:relative;overflow:hidden;padding:0}
+.hole i{position:absolute;left:18%;right:18%;bottom:-90%;height:66%;border-radius:50% 50% 30% 30%;border:3px solid #0d0c22;background:#8ac926;transition:bottom .1s}
+.hole i::before,.hole i::after{content:"";position:absolute;top:30%;width:14%;height:20%;border-radius:50%;background:#0d0c22}
+.hole i::before{left:26%}.hole i::after{right:26%}
+.hole.up i{bottom:6%}
+.hole.gold i{background:#ffd23f}
+.hole.spike i{background:#ff5a36;border-radius:20% 20% 30% 30%}
+.wg{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:18px;overflow:auto}
+.hud{display:flex;justify-content:space-between;gap:10px;color:#fffaf0;font-weight:800}
+.cat{font:400 clamp(30px,6vw,50px)/1.05 "Lilita One",sans-serif;color:#fffaf0;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.wg .row{display:flex;gap:10px}
+.wg input{flex:1;font:700 18px Nunito,sans-serif;padding:10px 14px;border:3px solid #0d0c22;border-radius:14px;min-height:52px;background:#fffaf0;color:#1b1b3a}
+.wg input:focus{outline:4px solid #ffd23f}
+.wg .btn{color:#1b1b3a;background:#ffd23f;border-color:#0d0c22;box-shadow:0 4px 0 #0d0c22}
+.res{background:#fffaf0;color:#1b1b3a;border:3px solid #0d0c22;border-radius:16px;padding:14px 16px;display:grid;gap:8px}
+.res[hidden]{display:none}
+.tier{font:400 30px/1 "Lilita One",sans-serif}
+.meter{height:16px;border-radius:9px;background:#e9e2d2;overflow:hidden;border:2px solid #0d0c22}
+.meter i{display:block;height:100%}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
+.chips span{background:#efe8ff;border-radius:999px;padding:2px 10px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.card,.lan,.card:hover{transition:none;transform:none}}
 </style>
 </head>
@@ -79,7 +112,7 @@ body.playing #game{display:block}
 <main class="band"><div class="wrap">
 <section id="hub">
   <div class="top">
-    <div><h1>Boredom Arcade</h1><p>Six quick original games. Pick one, play a round, chase your best score. Scores stay on this device.</p></div>
+    <div><h1>Boredom Arcade</h1><p>Twelve quick original games. Pick one, play a round, chase your best score. Scores stay on this device.</p></div>
     <button class="btn" id="mute" type="button" aria-pressed="false">Sound on</button>
   </div>
   <div class="grid" id="cards"></div>
@@ -113,6 +146,40 @@ function mkCanvas(stage){const c=document.createElement('canvas');stage.appendCh
 function loop(fn){let id,last=performance.now(),live=true;const f=t=>{if(!live)return;const dt=Math.min(.05,(t-last)/1000);last=t;fn(dt);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>{live=false;cancelAnimationFrame(id)}}
 const pt=(e,el)=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 function circ(ctx,x,y,r,fill,stroke,lw=3){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+
+/* ---------- Word games: answers listed roughly most common first (my own estimate) ---------- */
+const WORDS=[
+['a fruit','apple,banana,orange,strawberry,grape,mango,pineapple,watermelon,cherry,pear,peach,blueberry,kiwi,lemon,raspberry,plum,coconut,lime,pomegranate,papaya,apricot,grapefruit,cantaloupe|melon|muskmelon,blackberry,fig,nectarine,cranberry,guava,passion fruit|passionfruit,lychee|litchi,dragon fruit|dragonfruit|pitaya,tangerine|mandarin|clementine,date,persimmon,jackfruit,durian,starfruit|carambola,gooseberry|amla,quince,kumquat,mulberry,elderberry,rambutan,mangosteen,tamarind,loquat,feijoa,salak|snake fruit,cherimoya|custard apple,ugli fruit'],
+['an animal','dog,cat,lion,elephant,tiger,horse,cow,monkey,giraffe,bear,rabbit|bunny,zebra,pig,wolf,fox,snake,bird,fish,mouse,dolphin,cheetah,panda,kangaroo,shark,deer,sheep,chicken,eagle,owl,penguin,hippo|hippopotamus,rhino|rhinoceros,gorilla,koala,camel,frog,turtle,crocodile,squirrel,whale,otter,sloth,lemur,hedgehog,raccoon,armadillo,platypus,meerkat,capybara,wombat,okapi,axolotl,pangolin,tapir,quokka,aardvark,narwhal,binturong,fossa,saiga'],
+['a colour','red,blue,green,yellow,purple,orange,pink,black,white,brown,grey|gray,violet,turquoise,gold,silver,teal,maroon,navy|navy blue,beige,cyan,magenta,indigo,lavender,crimson,scarlet,cream,olive,coral,burgundy,tan,peach,mint,lilac,ivory,khaki,aqua,amber,mauve,ochre,chartreuse,vermilion,cerulean,taupe,periwinkle,fuchsia,sienna,puce,celadon,wenge,gamboge'],
+['a country','united states|usa|america|us,india,china,canada,france,japan,brazil,germany,australia,united kingdom|uk|england|britain|great britain,mexico,italy,russia,spain,egypt,south africa,nigeria,argentina,pakistan,indonesia,south korea|korea,sweden,norway,greece,turkey|turkiye,kenya,thailand,new zealand,ireland,portugal,netherlands|holland,switzerland,peru,chile,vietnam,iceland,nepal,bhutan,mongolia,fiji,malta,latvia,tuvalu,nauru,eswatini|swaziland,comoros,kiribati,djibouti,palau,vanuatu,liechtenstein,san marino,burkina faso,sao tome and principe'],
+['a sport','football|soccer,cricket,basketball,tennis,baseball,american football,golf,hockey|ice hockey|field hockey,badminton,volleyball,swimming,rugby,boxing,table tennis|ping pong,running|athletics,cycling,skiing,wrestling,surfing,skateboarding,gymnastics,karate,judo,archery,fencing,rowing,snowboarding,squash,polo,handball,lacrosse,kabaddi,curling,bobsleigh|bobsled,water polo,softball,netball,bowling,darts,snooker,kho kho,sepak takraw,hurling,korfball,bandy,jai alai,underwater hockey,pesapallo,buzkashi,shinty'],
+['a vegetable','carrot,potato,tomato,broccoli,onion,lettuce,cucumber,spinach,cabbage,pea,corn,pepper|bell pepper|capsicum,cauliflower,bean|green bean,garlic,celery,pumpkin,eggplant|aubergine|brinjal,zucchini|courgette,mushroom,radish,beetroot|beet,sweet potato,asparagus,kale,okra|ladyfinger|bhindi,leek,turnip,ginger,artichoke,brussels sprout,parsnip,squash,yam,bok choy|pak choi,fennel,chard|swiss chard,kohlrabi,rutabaga|swede,jicama,celeriac,taro,daikon,endive,bitter gourd|bitter melon|karela,drumstick|moringa,salsify,romanesco,fiddlehead,sunchoke|jerusalem artichoke'],
+['a musical instrument','piano,guitar,drums|drum,violin,flute,trumpet,saxophone|sax,cello,clarinet,harp,ukulele,bass|bass guitar,trombone,keyboard,harmonica,accordion,tabla,sitar,xylophone,banjo,tuba,oboe,french horn|horn,viola,triangle,tambourine,recorder,bagpipes,mandolin,synthesizer|synth,organ,bassoon,harpsichord,cymbal,double bass,didgeridoo,sarod,glockenspiel,marimba,theremin,kalimba,oud,erhu,shamisen,ocarina,kazoo,bandoneon,hurdy gurdy,sousaphone,celesta,handpan|hang drum,nyckelharpa'],
+['something in a kitchen','fridge|refrigerator,spoon,knife,fork,plate,stove,oven,microwave,pan,pot,cup,bowl,sink,kettle,toaster,blender,glass,spatula,cutting board|chopping board,mixer,dishwasher,ladle,whisk,grater,tongs,colander,peeler,rolling pin,sieve,mug,napkin,apron,can opener,timer,scale,mortar and pestle|mortar|pestle,funnel,skewer,wok,oven mitt,tea towel,cleaver,garlic press,dutch oven,salad spinner,ramekin,trivet,zester,mandoline,baster'],
+['a flower','rose,sunflower,tulip,lily,daisy,lotus,orchid,jasmine,marigold,lavender,hibiscus,daffodil,carnation,dandelion,poppy,lilac,iris,peony,chrysanthemum,violet,magnolia,cherry blossom,hydrangea,pansy,gardenia,begonia,petunia,dahlia,camellia,azalea,geranium,zinnia,bluebell,snapdragon,freesia,foxglove,anemone,gerbera,cosmos,lupin|lupine,protea,ranunculus,edelweiss,frangipani|plumeria,bird of paradise,hellebore,columbine,verbena,gentian,rafflesia'],
+['a body part','hand,eye,head,nose,leg,arm,heart,foot,mouth,ear,finger,hair,brain,knee,toe,face,stomach,neck,shoulder,back,lips|lip,teeth|tooth,tongue,chest,elbow,skin,lung,liver,kidney,thumb,ankle,wrist,chin,cheek,hip,eyebrow,forehead,nail,heel,spine,thigh,eyelash,pancreas,spleen,appendix,gallbladder,earlobe,femur,clavicle|collarbone,patella|kneecap,uvula,philtrum,epiglottis,cochlea'],
+['a job','doctor,teacher,engineer,police officer|policeman|police,firefighter|fireman,nurse,lawyer,chef|cook,pilot,farmer,scientist,artist,dentist,actor,singer,programmer|software engineer|developer,driver,soldier,astronaut,architect,accountant,plumber,carpenter,electrician,mechanic,writer|author,photographer,journalist,waiter,baker,judge,pharmacist,librarian,veterinarian|vet,barber,tailor,cashier,zookeeper,florist,lifeguard,locksmith,translator,archaeologist,sommelier,cartographer,actuary,taxidermist,glassblower,farrier,lexicographer'],
+['a vehicle','car,bus,bike|bicycle,train,truck|lorry,motorcycle|motorbike,plane|airplane|aeroplane,boat,ship,taxi|cab,scooter,van,helicopter,rickshaw|auto|auto rickshaw|tuk tuk,tractor,jeep,ambulance,tram,subway|metro,submarine,skateboard,rocket,yacht,ferry,tank,canoe,kayak,limousine|limo,hot air balloon,segway,golf cart,sled|sleigh|sledge,unicycle,gondola,hovercraft,blimp|airship,monorail,snowmobile,cable car,zeppelin,catamaran,dune buggy,trolleybus,funicular,hydrofoil,penny farthing,pedalo,velomobile']
+].map(([p,s])=>{const items=s.split(',');return{p,show:items.map(x=>x.split('|')[0]),forms:items.map(x=>x.split('|'))}});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim().replace(/^(a|an|the) /,'');
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+const findAns=(cat,raw)=>{const x=norm(raw);if(!x)return -1;const vs=[x,x.replace(/es$/,''),x.replace(/s$/,''),x+'s'];for(let i=0;i<cat.forms.length;i++)for(const f of cat.forms[i])if(vs.includes(f))return i;if(x.length>=5)for(let i=0;i<cat.forms.length;i++)for(const f of cat.forms[i])if(Math.abs(f.length-x.length)<=1&&lev(f,x)<=1)return i;return -1};
+function wordGame(mode){return function(st,api){const rare=mode==='rare';const bg=rare?'#5b2a86':'#ff5a36';
+ const picks=WORDS.map((c,i)=>i).sort(()=>Math.random()-.5).slice(0,5);let n=0,total=0,t=25,phase='ask',stopped=false;
+ const w=document.createElement('div');w.className='wg';w.style.background=bg;st.appendChild(w);
+ const tiers=rare?[[85,'Legendary','#ff9f1c'],[65,'Epic','#7b4dff'],[45,'Rare','#3aa0ff'],[25,'Uncommon','#8ac926'],[0,'Common','#9a9a9a']]:[[85,'Crowd favourite','#8ac926'],[65,'Popular pick','#3aa0ff'],[45,'Solid guess','#7b4dff'],[25,'A bit niche','#ff9f1c'],[0,'Off the beaten path','#9a9a9a']];
+ const ask=()=>{const c=WORDS[picks[n]];phase='ask';t=25;w.innerHTML=`<div class="hud"><span>Prompt ${n+1} of 5</span><span>Total ${total}</span></div><div class="tbar"><i></i></div><div class="cat">Name ${c.p}</div><form class="row"><input id="wg-in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="${rare?'Something few people would say':'What would most people say?'}" aria-label="Your answer"><button class="btn" type="submit">Go</button></form><div class="res" hidden></div>`;
+  const f=w.querySelector('form');f.addEventListener('submit',e=>{e.preventDefault();judge(w.querySelector('input').value)});setTimeout(()=>{const i=w.querySelector('input');if(i)i.focus({preventScroll:true})},60)};
+ const judge=raw=>{if(phase!=='ask')return;phase='show';const c=WORDS[picks[n]],L=c.show.length,i=findAns(c,raw);let pts=0;if(i>=0){const fr=i/(L-1);pts=rare?Math.round(10+90*fr):Math.max(5,Math.round(100*(1-fr)**1.5))}total+=pts;api.score(total);
+  const tier=i<0?null:tiers.find(x=>pts>=x[0]);beep(i<0?160:300+pts*6,.12,i<0?'sawtooth':'triangle',.06);
+  const res=w.querySelector('.res');w.querySelector('form').hidden=true;w.querySelector('.tbar').style.visibility='hidden';res.hidden=false;
+  res.innerHTML=`<div>${raw.trim()?'You said <b>'+esc(raw.trim())+'</b>':'Time ran out'}</div>${i<0?`<div class="tier">${raw.trim()?'Not on my list':'No answer'}</div><div>0 points. Check the spelling, or try something more ${rare?'real':'everyday'}.</div>`:`<div class="tier" style="color:${tier[2]}">${tier[1]}</div><div class="meter"><i style="width:${pts}%;background:${tier[2]}"></i></div><div><b>${pts}</b> points. It's number ${i+1} of ${L} on my list, most common first.</div>`}
+  <div class="chips"><b>Most common:</b>${c.show.slice(0,3).map(s=>`<span>${esc(s)}</span>`).join('')}</div><div class="chips"><b>Rarest:</b>${c.show.slice(-3).map(s=>`<span>${esc(s)}</span>`).join('')}</div><button class="btn" type="button" id="wg-next" style="justify-self:start">${n<4?'Next prompt':'See total'}</button>`;
+  const nx=res.querySelector('#wg-next');nx.addEventListener('click',()=>{n++;if(n>=5)api.over(total);else ask()});nx.focus({preventScroll:true})};
+ ask();const stop=loop(dt=>{if(phase!=='ask')return;t-=dt;const b=w.querySelector('.tbar i');if(b){b.style.width=clamp(t/25*100,0,100)+'%';b.style.background=t<6?'#ffd23f':'#fff6d6'}if(t<=0){const i=w.querySelector('input');judge(i?i.value:'')}});
+ return()=>{stopped=true;stop()}}}
 
 /* ---------- Games ---------- */
 const games=[
@@ -195,7 +262,53 @@ start(st,api){const pad=document.createElement('div');pad.className='pad';st.app
  const arm=()=>{state='wait';show('#ff5a36','Wait for green...','Round '+(times.length+1)+' of 5');tm=setTimeout(()=>{state='go';t0=performance.now();show('#8ac926','Tap!','Now now now');beep(880,.06)},R(1200,3600))};
  show('#3b2b7a','Tap to start','Five rounds. Tap when the screen turns green.');
  const hit=()=>{if(state==='idle'||state==='shown'){arm()}else if(state==='wait'){clearTimeout(tm);state='shown';show('#ff9f1c','Too soon!','Tap to retry this round');beep(150,.2,'sawtooth',.05)}else if(state==='go'){const ms=Math.round(performance.now()-t0);times.push(ms);beep(660,.08,'triangle');if(times.length>=5){state='done';const avg=Math.round(times.reduce((a,b)=>a+b)/5);api.score(avg);show('#3b2b7a',avg+' ms','Rounds: '+times.join(', '));setTimeout(()=>api.over(avg),900)}else{state='shown';api.score(ms);show('#3b2b7a',ms+' ms','Tap for round '+(times.length+1))}}};
- api.on(pad,'pointerdown',hit);api.key(hit);return()=>clearTimeout(tm)}}
+ api.on(pad,'pointerdown',hit);api.key(hit);return()=>clearTimeout(tm)}},
+{id:'longshot',name:'Long Shot',color:'#5b2a86',blurb:'Name something in a category, but the rarer your answer, the more it scores. Five prompts a round.',tip:'Type a real answer that few people would think of. Answers not on the list score zero, and each prompt has 25 seconds.',
+art:`<rect width="200" height="112" fill="#5b2a86"/>${['#9a9a9a','#8ac926','#3aa0ff','#7b4dff','#ff9f1c'].map((c,i)=>`<rect x="${24+i*32}" y="${86-i*14}" width="24" height="${16+i*14}" rx="4" fill="${c}" stroke="#0d0c22" stroke-width="2.5"/>`).join('')}<path d="M168 10 L182 22 L168 44 L154 22Z" fill="#ffd23f" stroke="#0d0c22" stroke-width="2.5"/>`,
+start:wordGame('rare')},
+{id:'crowd',name:'Crowd Pleaser',color:'#ff5a36',blurb:'The flip side: guess the answer most people would give. Obvious beats clever here.',tip:'Type the first, most popular answer that comes to mind. The commoner it is, the more it scores.',
+art:`<rect width="200" height="112" fill="#ff5a36"/><rect y="80" width="200" height="32" fill="#c2410c"/>${[20,48,76,104,132,160].map((x,i)=>`<circle cx="${x+8}" cy="${82-(i%2)*6}" r="13" fill="${['#ffd23f','#8ac926','#3aa0ff','#ff6fae','#00c2a8','#fffaf0'][i]}" stroke="#0d0c22" stroke-width="2.5"/>`).join('')}<rect x="56" y="10" width="88" height="34" rx="12" fill="#fffaf0" stroke="#0d0c22" stroke-width="2.5"/><text x="100" y="33" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="18" fill="#1b1b3a">Apple!</text>`,
+start:wordGame('common')},
+{id:'clash',name:'Color Clash',color:'#1b1b3a',blurb:'A colour word appears in a different ink. Tap the ink, not the word. 30 seconds.',tip:'Ignore what the word says and tap the swatch that matches its colour. Wrong taps cost 2 seconds.',
+art:`<rect width="200" height="112" fill="#1b1b3a"/><text x="100" y="54" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="36" fill="#2fbf4a">RED</text>${['#ff3b30','#2f7bff','#2fbf4a','#ffcc00'].map((c,i)=>`<rect x="${34+i*34}" y="70" width="28" height="28" rx="7" fill="${c}" stroke="#fffaf0" stroke-width="${i==2?3:0}"/>`).join('')}`,
+start(st,api){const C=[['Red','#ff3b30'],['Blue','#2f7bff'],['Green','#2fbf4a'],['Yellow','#ffcc00'],['Purple','#a45bf0'],['Orange','#ff8a00']];
+ const w=document.createElement('div');w.className='sprint';w.style.background='#1b1b3a';w.innerHTML=`<div class="tbar"><i></i></div><div class="q" style="text-shadow:none"></div><div class="answers" style="grid-template-columns:repeat(3,minmax(0,1fr))">${C.map(([n,c])=>`<button class="ans" type="button" aria-label="${n}" style="background:${c}"></button>`).join('')}</div>`;st.appendChild(w);
+ const bar=w.querySelector('.tbar i'),q=w.querySelector('.q'),A=[...w.querySelectorAll('.ans')];let t=30,score=0,ink=0,done=false;
+ const make=()=>{const word=Math.floor(Math.random()*6);ink=Math.random()<.25?word:(word+1+Math.floor(Math.random()*5))%6;q.textContent=C[word][0].toUpperCase();q.style.color=C[ink][1]};
+ const pick=i=>{if(done)return;if(i===ink){score++;api.score(score);beep(620+score*4,.06,'triangle')}else{t-=2;beep(160,.18,'sawtooth',.05);w.style.background='#5a1020';setTimeout(()=>w.style.background='#1b1b3a',150)}make()};
+ A.forEach((b,i)=>api.on(b,'click',()=>pick(i)));make();
+ return loop(dt=>{if(done)return;t-=dt;bar.style.width=clamp(t/30*100,0,100)+'%';if(t<=0){done=true;api.over(score)}})}},
+
+{id:'pairs',name:'Pair Up',color:'#ff9f1c',blurb:'Flip two cards at a time and find all eight matching pairs in as few moves as you can.',tip:'Remember where each shape hides. Fewer moves is better.',low:true,unit:' moves',
+art:`<rect width="200" height="112" fill="#ff9f1c"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${30+(i%4)*36}" y="${14+Math.floor(i/4)*44}" width="30" height="38" rx="6" fill="${[1,6].includes(i)?'#fffaf0':'#3b2b7a'}" stroke="#0d0c22" stroke-width="2.5"/>`).join('')}<path d="M81 24 L91 42 H71Z" fill="#8ac926" stroke="#0d0c22" stroke-width="2"/><path d="M117 68 L127 86 H107Z" fill="#8ac926" stroke="#0d0c22" stroke-width="2"/>`,
+start(st,api){const S=['<circle cx="50" cy="50" r="38" fill="#ff5a36"/>','<rect x="14" y="14" width="72" height="72" rx="10" fill="#3aa0ff"/>','<path d="M50 10 L90 86 H10Z" fill="#8ac926"/>','<path d="M50 6 L61 38 L95 38 L67 58 L78 92 L50 71 L22 92 L33 58 L5 38 L39 38Z" fill="#ffd23f"/>','<path d="M50 88 C10 60 8 30 30 20 C42 15 50 26 50 32 C50 26 58 15 70 20 C92 30 90 60 50 88Z" fill="#ff6fae"/>','<path d="M50 6 L92 50 L50 94 L8 50Z" fill="#7b4dff"/>','<circle cx="50" cy="50" r="32" fill="none" stroke="#00a6a6" stroke-width="16"/>','<path d="M38 8H62V38H92V62H62V92H38V62H8V38H38Z" fill="#ff9f1c"/>'];
+ const deck=[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);
+ const w=document.createElement('div');w.className='pairs';w.innerHTML=`<div class="pgrid">${deck.map((s,i)=>`<button class="pc" type="button" aria-label="Card ${i+1}"><svg viewBox="0 0 100 100"><g stroke="#0d0c22" stroke-width="5" stroke-linejoin="round">${S[s]}</g></svg></button>`).join('')}</div>`;st.appendChild(w);
+ const P=[...w.querySelectorAll('.pc')];let open=[],moves=0,got=0,lock=false,tm=null;
+ P.forEach((b,i)=>api.on(b,'click',()=>{if(lock||b.classList.contains('up')||b.classList.contains('got'))return;b.classList.add('up');open.push(i);beep(500,.05,'triangle');if(open.length<2)return;moves++;api.score(moves);const[a,c]=open;open=[];
+  if(deck[a]===deck[c]){P[a].classList.add('got');P[c].classList.add('got');got+=2;beep(880,.1,'triangle');if(got===16)tm=setTimeout(()=>api.over(moves),400)}else{lock=true;tm=setTimeout(()=>{P[a].classList.remove('up');P[c].classList.remove('up');lock=false},750)}}));
+ return()=>clearTimeout(tm)}},
+
+{id:'slide',name:'Slide Nine',color:'#00c2a8',blurb:'Slide the numbered tiles back into order, 1 to 8, with the gap in the corner.',tip:'Tap a tile next to the gap to slide it. Fewer moves is better.',low:true,unit:' moves',
+art:`<rect width="200" height="112" fill="#00c2a8"/>${[1,2,3,4,6,0,7,5,8].map((n,i)=>n?`<rect x="${58+(i%3)*29}" y="${12+Math.floor(i/3)*29}" width="26" height="26" rx="6" fill="#ffd23f" stroke="#0d0c22" stroke-width="2.5"/><text x="${71+(i%3)*29}" y="${31+Math.floor(i/3)*29}" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="15" fill="#1b1b3a">${n}</text>`:'').join('')}`,
+start(st,api){let b=[1,2,3,4,5,6,7,8,0],moves=0,done=false;const nb=i=>[i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].filter(j=>j>=0&&j<9);
+ let last=-1;for(let k=0;k<240;k++){const z=b.indexOf(0);const opts=nb(z).filter(j=>j!==last);const j=opts[Math.floor(Math.random()*opts.length)];b[z]=b[j];b[j]=0;last=z}
+ if(b.join()==='1,2,3,4,5,6,7,8,0'){b[0]=2;b[1]=1;[b[2],b[0]]=[b[0],b[2]]}
+ const w=document.createElement('div');w.className='pairs';w.style.background='#00c2a8';w.innerHTML='<div class="tiles"></div>';st.appendChild(w);const g=w.firstChild;
+ const draw=()=>{g.innerHTML=b.map((n,i)=>n?`<button class="tile" type="button" data-i="${i}">${n}</button>`:'<span class="tile blank"></span>').join('')};draw();
+ api.on(g,'click',e=>{const t=e.target.closest('button.tile');if(!t||done)return;const i=+t.dataset.i,z=b.indexOf(0);if(!nb(z).includes(i))return;b[z]=b[i];b[i]=0;moves++;api.score(moves);beep(420,.04,'triangle');draw();if(b.join()==='1,2,3,4,5,6,7,8,0'){done=true;beep(880,.2,'triangle');setTimeout(()=>api.over(moves),400)}});
+ return()=>{}}},
+
+{id:'critters',name:'Pop-up Critters',color:'#6a994e',blurb:'Critters peek out of their burrows. Bop the green and gold ones, leave the red biters alone.',tip:'Green is 1 point, gold is 3, red takes 2 away. 30 seconds.',
+art:`<rect width="200" height="112" fill="#6a994e"/>${[0,1,2].map(i=>`<ellipse cx="${46+i*54}" cy="86" rx="22" ry="9" fill="#3a2416"/>`).join('')}<path d="M86 86 V62 a14 14 0 0 1 28 0 V86Z" fill="#ffd23f" stroke="#0d0c22" stroke-width="2.5"/><circle cx="95" cy="64" r="2.5" fill="#0d0c22"/><circle cx="105" cy="64" r="2.5" fill="#0d0c22"/><path d="M140 86 V70 a14 14 0 0 1 28 0 V86Z" fill="#ff5a36" stroke="#0d0c22" stroke-width="2.5"/>`,
+start(st,api){const w=document.createElement('div');w.className='pairs';w.style.background='#6a994e';w.innerHTML=`<div class="holes">${Array.from({length:9},(_,i)=>`<button class="hole" type="button" aria-label="Burrow ${i+1}"><i></i></button>`).join('')}</div><div class="lmsg" style="color:#fffaf0"></div>`;st.appendChild(w);
+ const H=[...w.querySelectorAll('.hole')],msg=w.querySelector('.lmsg');const up=Array(9).fill(null),ttl=Array(9).fill(0);let t=30,el=0,spawn=.4,score=0,done=false;
+ const set=(i,ty)=>{up[i]=ty;H[i].className='hole'+(ty?' up '+ty:'')};
+ H.forEach((h,i)=>api.on(h,'pointerdown',e=>{e.preventDefault();if(done||!up[i])return;const ty=up[i];score=Math.max(0,score+(ty==='gold'?3:ty==='spike'?-2:1));api.score(score);beep(ty==='spike'?150:ty==='gold'?990:620,.08,ty==='spike'?'sawtooth':'triangle',.06);set(i,null)}));
+ return loop(dt=>{if(done)return;el+=dt;t-=dt;spawn-=dt;msg.textContent=Math.max(0,Math.ceil(t))+'s left';
+  if(spawn<=0){spawn=Math.max(.32,.75-el*.014);const free=up.map((u,i)=>u?-1:i).filter(i=>i>=0);if(free.length){const i=free[Math.floor(Math.random()*free.length)],r=Math.random();set(i,r<.12?'gold':r<.32?'spike':'norm');ttl[i]=Math.max(.6,1.15-el*.016)}}
+  for(let i=0;i<9;i++)if(up[i]){ttl[i]-=dt;if(ttl[i]<=0)set(i,null)}
+  if(t<=0){done=true;H.forEach((h,i)=>set(i,null));api.over(score)}})}}
 ];
 
 /* ---------- Hub ---------- */
